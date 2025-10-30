@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osbro Hospital - Polokwane Medical Center</title>
+  <style>
+    /* ---------- GENERAL STYLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    header {
+      background-color: #004aad;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    nav {
+      background-color: #007bff;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    section {
+      padding: 25px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .info {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-container {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #004aad;
+      color: white;
+      border: none;
+      margin-top: 15px;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0066cc;
+    }
+
+    footer {
+      background-color: #004aad;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 8px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ---------- HEADER ---------- -->
+  <header>
+    <h1>Osbro Hospital</h1>
+    <p>Medical Center in Polokwane, Limpopo</p>
+  </header>
+
+  <!-- ---------- NAVIGATION ---------- -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#appointment">Book Appointment</a>
+    <a href="admin login.html">Dashboard</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  
+
+  <!-- ---------- SERVICES SECTION ---------- -->
+  <section id="services" class="info">
+    <h2>Our Services</h2>
+    <ul>
+      <li>General Medicine and Surgery</li>
+      <li>Pediatrics and Obstetrics</li>
+      <li>Emergency and Outpatient Care</li>
+      <li>Pharmacy and Laboratory Services</li>
+      <li>Radiology and Imaging</li>
+    </ul>
+  </section>
+
+  
+  <!-- ---------- FOOTER ---------- -->
+  <footer>
+    <p>&copy; 2025 Osbro Hospital | All Rights Reserved</p>
+  </footer>
+
+  <!-- ---------- JAVASCRIPT ---------- -->
+  <script>
+    const form = document.getElementById('appointmentForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Collect form data
+      const appointment = {
+        fullname: document.getElementById('fullname').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        doctor: document.getElementById('doctor').value,
+        date: document.getElementById('date').value,
+        message: document.getElementById('message').value
+      };
+
+      // Save to local storage
+      let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+      appointments.push(appointment);
+      localStorage.setItem('appointments', JSON.stringify(appointments));
+
+      // Show confirmation
+      successMessage.style.display = 'block';
+
+      // Clear form
+      form.reset();
+
+      // Hide message after 3 seconds
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
+
